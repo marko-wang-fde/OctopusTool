@@ -4,75 +4,61 @@ order: 7
 ---
 # Vibe Coding 与 Workbench 应用开发
 
-Vibe Coding 用于创建、运行和发布应用或代码型产物。
+Vibe Coding 适合把业务需求做成团队可使用的 Workbench 应用，让用户通过列表、筛选、表单和操作按钮完成日常工作。
 
-在 FDE 场景开发中，Vibe Coding 适合把结构化业务对象做成 team 内可使用的 Workbench 应用，让用户通过列表、筛选、表单和操作按钮完成日常工作。
+## 开发入口
 
-## 一条推荐路径
+使用 [Workbench App Development Skill](https://github.com/syngy-ai/workbench-app-development-skill) 创建、扩展和发布应用。它支持 Codex、Claude Code 和 WorkBuddy；安装方式见该仓库首页。
 
-Workbench Vibe Coding 的推荐路径是：
+具体开发步骤、命令和排错以该仓库的 [SKILL.md](https://github.com/syngy-ai/workbench-app-development-skill/blob/main/skills/workbench-app-development/SKILL.md) 及其引用文档为准。本章说明 FDE 的业务准备与交付要求。
 
-```bash
-octopus-cli coding
-npm create @syngy/workbench-app-react@latest <app> -- --features arcubase
-npm run arcubase:codegen
-npm run dev
-npm run build
-octopus-cli coding projects publish <project-id> --path dist --json
-```
+## 何时使用
 
-## 公开 npm packages
+适合场景：
 
-Workbench 应用开发常用 npm packages 包括：
+- 客户需要团队内可用的业务工作台。
+- 聊天和任务看板无法高效承接所需的结构化操作。
+- 需要可视化列表、筛选、表单或可重复使用的操作入口。
 
-| 包 | 作用 |
+开始开发前，应明确业务对象、操作流程、数据来源及使用者。一次性报告或已有成熟页面的低频操作，不必因此创建新应用。
+
+## 按需求选择能力
+
+| 业务需求 | 选择 |
 | --- | --- |
-| `@syngy/create-workbench-app-react` | 创建 Workbench React app |
-| `@syngy/workbench-auth` | Workbench 运行时会话、token refresh 和 Host 请求认证 |
-| `@syngy/workbench-devtools` | 本地开发登录页和 JCode handoff |
-| `@syngy/workbench-arcubase-codegen` | 从 Arcubase ingress 和 entity schema 生成 TypeScript SDK |
-| `@syngy/arcubase-client` | app 侧 Arcubase client |
+| 需要登录的应用界面 | 基础 Workbench 应用 |
+| 使用团队、成员、数字员工、会话、文件或其他平台能力 | Octopus 客户端 |
+| 查询和处理任务、项目 | Taskboard 客户端 |
+| 保存、共享和查询业务记录 | Arcubase 及生成的强类型客户端 |
 
-## FDE 何时使用 Vibe Coding
+不是每个应用都需要 Arcubase。确实需要时，应先确认使用已有数据应用还是新建；已有应用要核对数据结构，新建应用要先确认字段、关系和访问范围。
 
-适合使用 Vibe Coding 的场景：
+## 推荐交付顺序
 
-- 客户需要一个 team 内可用的业务工作台。
-- 仅靠聊天和任务看板无法高效完成结构化操作。
-- 需要可视化列表、筛选、表单、编辑、同步或发布入口。
-- Arcubase 已经能提供业务数据结构和 ingress。
+1. 确认业务需求、目标团队、账号和数据来源。
+2. 使用官方脚手架创建应用；已有应用先检查现状，再补充必要能力。
+3. 接入选定的真实数据或平台能力，实现页面和操作。
+4. 在本地完成登录、数据展示和业务操作验收。
+5. 向交付负责人展示本地结果，确认后再构建和发布。
+6. 检查发布状态，并在最终地址验证页面与业务操作。
 
-不适合使用 Vibe Coding 的场景：
+## 应用设置与访问范围
 
-- 需求还没有明确业务对象和工作流。
-- 只是一次性报告或一次性页面。
-- 没有明确数据接入路径。
-- 业务系统已有成熟页面且只需要通过 browser_use 低频操作。
+应用交付后，可在应用设置中维护应用信息和访问域名。调整后应重新打开实际业务页面，验证入口和登录流程。
 
-## 最小验证
+Workbench 应用可以包含明确指定的公开页面，例如面向外部参与者的活动入口。公开页面与登录后业务页面应分别设计；公开页面可打开，不代表访客可以访问团队数据或执行受限操作。普通业务应用仍以登录后使用为默认场景。
 
-一个 Workbench app 至少要验证：
+## 最小验收
 
-- 本地能启动。
-- 未登录时能进入开发登录流程。
-- 页面能显示当前用户。
-- 业务页面通过生成的 Arcubase SDK 读取真实记录或真实空状态。
-- 创建或更新入口调用生成 SDK，而不是只改本地 mock 数据。
-- 构建产物能发布到 Workbench。
+- 本地能启动，登录后能回到目标业务页面。
+- 账号和团队与交付范围一致。
+- 需要业务数据的页面展示真实记录或真实空状态，不用演示数据冒充接入结果。
+- 可见的搜索、筛选、创建、修改等操作确实生效；写入成功后能重新查询到结果。
+- 用户只能查看和操作其获授权的业务内容。
+- 发布完成后，最终地址可访问，业务路由可直接打开和刷新。
+- 如包含公开页面，访客可以打开指定页面，但不能访问受保护页面或团队数据。
 
-## octopus-cli
-
-octopus-cli 是命令行工具。
-
-在 Vibe Coding 中，octopus-cli 主要用于：
-
-- 查看当前登录和 team。
-- 列出可用模板。
-- 创建 coding project。
-- 发布构建产物。
-- 观察发布任务状态。
-
-交付记录应包含实际命令、输出摘要、项目 ID、发布结果和验证页面。
+交付记录应保留目标团队、选用能力、本地验收结果、项目和发布任务标识、最终访问地址及发布后的验证结果。具体命令和返回值要求见开发 skill。
 
 ## 目录
 

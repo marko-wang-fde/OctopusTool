@@ -1,6 +1,6 @@
 interface:
-  display_name: "Workbench Vibe Coding Flow"
-  short_description: "Create, develop, and verify Workbench React apps"
-  default_prompt: "Use $workbench-vibe-coding-flow to create and validate a Workbench React app from local dev through hosted Workbench."
+  display_name: "Workbench Vibe Coding Flow（已迁移）"
+  short_description: "迁移至 Workbench App Development Skill"
+  default_prompt: "说明如何从旧 workbench-vibe-coding-flow 迁移至 workbench-app-development，并指向其官方仓库安装说明。"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

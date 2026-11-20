@@ -1,0 +1,22 @@
+{
+    "nav": [
+        {
+            "path": "README.md",
+            "title": "Octopus FDE 场景开发指南"
+        },
+        {
+            "path": "toolsets-and-tools/README.md",
+            "title": "Toolset 与 Tool 速查"
+        }
+    ],
+    "child": {
+        "README.md": {
+            "title": "Toolset 与 Tool 速查",
+            "next": null,
+            "prev": {
+                "path": "reference/README.md",
+                "title": "Reference：能力速查"
+            }
+        }
+    }
+}

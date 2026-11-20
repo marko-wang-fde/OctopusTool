@@ -73,17 +73,17 @@ CRIDO：
 | 环节 | 内容 |
 | --- | --- |
 | Cue | 用户进入 Workbench 应用 |
-| Reference | 应用需求说明、Arcubase schema、生成 SDK |
-| Input | 当前用户、Arcubase records |
-| Do | Vibe Coding、octopus-cli、npm packages、Arcubase codegen |
+| Reference | 应用需求说明、选定的数据结构、开发 skill |
+| Input | 当前用户、已授权的业务记录 |
+| Do | 按开发 skill 创建应用，接入所需数据并完成本地验收 |
 | Output | 已发布的 Workbench 应用 |
 
 能力组合：
 
 - Vibe Coding。
 - octopus-cli。
-- Arcubase。
-- Workbench npm packages。
+- 按业务需要选用 Octopus、Taskboard 或 Arcubase。
+- Workbench App Development Skill。
 
 ## 目录
 

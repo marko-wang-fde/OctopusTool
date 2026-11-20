@@ -30,3 +30,4 @@ FDE 的核心任务，是让数字员工从“能对话”走向“能完成业�
 8. [验收与质量标准](acceptance-and-maturity/README.md)
 9. [场景案例组织方式](case-patterns/README.md)
 10. [Reference：能力速查](reference/README.md)
+11. [Toolset 与 Tool 速查](toolsets-and-tools/README.md)

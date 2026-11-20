@@ -60,12 +60,13 @@ FDE 在写 Input 时应列清：
 
 Do 是员工真正改变业务状态或生成结果的路径。常见执行能力包括：
 
+- 系统集成与 MCP：连接已授权的业务系统，查询资料或执行操作。
 - 浏览器能力：进入网页系统查询、下载、填写或提交。
 - WebSkill：沉淀高频网页操作流程，归属于浏览器能力。
 - compute_use：需要桌面环境、长任务或隔离计算时使用。
 - Secret：使用系统所需凭据和秘密，避免把账号密码写入 skill。
 - 设备：管理可供系统使用的 team 设备。
-- 内网服务：与用户内网或私有服务访问一起设计，包含 `list_private_services` 和 `/Users/wanglei/Projects/syngy/synology-dsm-app` 相关能力线。
+- 内网服务：通过可用的设备和网络环境访问企业私有服务。
 - Vibe Coding：创建、运行和发布 Workbench 应用或代码型产物。
 - octopus-cli：用于命令行配置、创建和发布等工作流。
 

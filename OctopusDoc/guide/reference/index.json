@@ -12,7 +12,10 @@
     "child": {
         "README.md": {
             "title": "Reference：能力速查",
-            "next": null,
+            "next": {
+                "path": "toolsets-and-tools/README.md",
+                "title": "Toolset 与 Tool 速查"
+            },
             "prev": {
                 "path": "case-patterns/README.md",
                 "title": "场景案例组织方式"
